@@ -1,0 +1,83 @@
+<html>
+    <head>
+        <title>Let's Play Some Wordle!</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <style>
+        p {text-align: center;}
+        section {text-align: center; color: hsl(239, 100%, 50%);}
+    </style>
+    <body style="background-color: goldenrod;">
+        <nav>
+            <div class="header">
+                <h1>Let's Play Some Wordle!</h1>
+                <sub>(A very simple Wordle...)</sub>
+            </div>
+            <ul>
+                <li><a href="file:///Users/arcuser/Desktop/Samuel%20Productions/SamuelProductions_Wordle.html">Wordle</a></li>
+                <p></p>
+                <li><a href="file:///Users/arcuser/Desktop/Samuel%20Productions/SamuelProductions.html">Home</a></li>
+                <p></p>
+                <li><a href="file:///Users/arcuser/Desktop/Samuel%20Productions/SamuelProductions_Portfolio.html">Portfolio</a></li>
+            </ul>
+            <p>
+            </p>
+        </nav>
+        <section>
+            <small>Type what you think the word is in the text box. You only got six attempts so...Good Luck!
+            Hint: The word is only five letters long.</small>
+            <p>
+            </p>
+            <input type="text" id="guess">
+            <button onclick="checkGuess()">Submit</button>
+        </section>
+        <h1>
+            <p id="guess1"></p>
+            <p id="guess2"></p>
+            <p id="guess3"></p>
+            <p id="guess4"></p>
+            <p id="guess5"></p>
+            <p id="guess6"></p>
+        </h1>
+        <script type="text/javascript">
+            correct_word = "mario";
+            guess_num = 1;
+
+            function make_green_letter(ltr){
+                return "<span style=\"background-color: green\">" + ltr + "</span>";
+            }
+
+            function make_yellow_letter(ltr){
+                return "<span style=\"background-color: yellow\">" + ltr + "</span>";
+            }
+
+            function make_red_letter(ltr){
+                return "<span style=\"background-color: red\">" + ltr + "</span>";
+            }
+
+            function checkGuess(){
+                if(guess_num > 6){
+                    return;
+                }
+                guess = document.getElementById("guess").value;
+                guess = guess.toLowerCase();
+                if(guess.length != 5){
+                    return;
+                }
+                guess_element = document.getElementById("guess" + String(guess_num));
+                for(i = 0;i < guess.length;i++){
+                    if(guess[i] === correct_word[i]){
+                        guess_element.innerHTML += make_green_letter(guess[i]);
+                    }
+                    else if(correct_word.includes(guess[i])){
+                        guess_element.innerHTML += make_yellow_letter(guess[i]);
+                    }
+                    else{
+                        guess_element.innerHTML += make_red_letter(guess[i]);
+                    }
+                }
+                guess_num += 1;
+            }
+        </script>
+    </body>
+</html>
